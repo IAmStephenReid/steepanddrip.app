@@ -34,8 +34,8 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem
 h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; margin: 40px 0 8px; }
 h3 { font-size: 1.05rem; margin: 24px 0 4px; }
 p.lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
-.cta { display: inline-block; margin: 20px 0 6px; padding: 12px 20px; border-radius: 12px;
-       background: var(--button); color: var(--on-button); font-weight: 600; text-decoration: none; }
+.badge { display: inline-block; margin: 20px 0 6px; line-height: 0; }
+.badge img { display: block; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
 .shots img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
 .note { color: var(--muted); font-size: 0.9rem; }
