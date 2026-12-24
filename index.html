@@ -5,59 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steep &amp; Drip: a timer for immersion-switch drippers</title>
 <meta name="description" content="Steep & Drip times every pour, stir and switch on your immersion-switch dripper, and tells you each step, even with your phone locked.">
+<meta name="apple-itunes-app" content="app-id=6796720383">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://steepanddrip.app/">
+<meta property="og:title" content="Steep &amp; Drip: know exactly when to flip the switch">
+<meta property="og:description" content="Steep &amp; Drip times every pour, stir and switch on your immersion-switch dripper, and tells you each step, even with your phone locked.">
+<meta property="og:image" content="https://steepanddrip.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Know exactly when to flip the switch. The app at 2:47, with coffee draining into the carafe.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site">
   <a class="brand" href="/">Steep &amp; <span class="drip">Drip</span></a>
-  <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <nav aria-label="Main"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
 </header>
-<main>
-  <h1>Steep &amp; <span class="drip">Drip</span></h1>
-  <p class="lede">Guided pour-over, step by step. A sweeter, fuller cup from your immersion-switch dripper, with every pour, stir and switch timed for you, even with your phone locked.</p>
-
-  <!-- Live since 1 Dec 2026, App ID 6796720383. Apple's official black badge
-       (US-UK, from Apple Marketing Resources), self-hosted. Don't recolour or
-       redraw it, and keep it at least 40 px tall. -->
-  <a class="badge" href="https://apps.apple.com/app/id6796720383"><img src="/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
-  <p class="note">For iPhone, iPad and Apple Watch. Free.</p>
-
-  <!-- From AppStore/screenshots/final/iphone-6.9/, scaled to 460×1000 JPEG. -->
-  <div class="shots">
-    <img src="/screenshots/01-main-pour.jpg" width="460" height="1000" loading="lazy"
-         alt="Every pour, perfectly timed: the brewer fills while the timer reads 0:57 and 167 of 320 grams poured, switch closed.">
-    <img src="/screenshots/02-open-switch.jpg" width="460" height="1000" loading="lazy"
-         alt="Know exactly when to flip: at 2:47 the switch is open and the coffee drains into the carafe.">
-    <img src="/screenshots/03-lock-screen.jpg" width="460" height="1000" loading="lazy"
-         alt="Put your phone down: a Live Activity on the Lock Screen shows 1:56, steep, stir at 2:00, next open the switch.">
+<main id="main">
+  <div class="hero">
+    <div>
+      <h1>Know exactly when to flip the switch</h1>
+      <p class="lede">Steep &amp; Drip is a brew timer for immersion-switch drippers. It times every pour, the stir and the switch, and tells you each step, even with your phone locked.</p>
+      <!-- Live since 1 Dec 2026, App ID 6796720383. Apple's official black badge
+           (US-UK, from Apple Marketing Resources), self-hosted. Don't recolour or
+           redraw it, and keep it at least 40 px tall. -->
+      <a class="badge" href="https://apps.apple.com/app/id6796720383"><img src="/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
+      <p class="note">For iPhone, iPad and Apple Watch. Free.</p>
+    </div>
+    <!-- The screenshots: Scripts/build-site-images.swift. -->
+    <div class="shot"><img src="/screenshots/open-switch.jpg" width="640" height="1391" alt="The app at 2:47. The switch is open and coffee drains from the brewer into the carafe. 320 of 320 grams poured."></div>
   </div>
 
-  <div class="features">
-    <section class="card">
-      <h3>Follow along</h3>
-      <p>Bloom, pour, steep, then flip the switch. An animated brewer shows the water level and when the switch should be open.</p>
-    </section>
-    <section class="card">
-      <h3>Put the phone down</h3>
-      <p>Alerts for every step, plus a Live Activity on your Lock Screen and in the Dynamic Island that counts down to the next one.</p>
-    </section>
-    <section class="card">
-      <h3>On your wrist</h3>
-      <p>A full Apple Watch app with its own timer and a distinct tap for every step, and a stronger one at the switch.</p>
-    </section>
-    <section class="card">
-      <h3>Start however you like</h3>
+  <!-- The times and weights are the app's (BrewSteps.swift), and so are the
+       column widths in styles.css. `make lint` fails if they differ. -->
+  <section class="brew">
+    <h2>One brew, start to finish</h2>
+    <p>This is 20 g of coffee and 320 g of water. Change the coffee or the ratio, and the app works out the water.</p>
+    <ol role="list">
+      <li class="pouring" data-step="bloom">
+        <h3>Bloom</h3>
+        <p class="time">0:00 to 0:45</p>
+        <p>Pour 60 g and swirl.</p>
+        <p class="state">Switch closed</p>
+      </li>
+      <li class="pouring" data-step="pour">
+        <h3>Main pour</h3>
+        <p class="time">0:45 to 1:15</p>
+        <p>Pour to 320 g.</p>
+        <p class="state">Switch closed</p>
+      </li>
+      <li class="steeping" data-step="steep">
+        <h3>Steep</h3>
+        <p class="time">1:15 to 2:30</p>
+        <p>Leave it alone, apart from a gentle stir at 2:00.</p>
+        <p class="state">Switch closed</p>
+      </li>
+      <li class="draining" data-step="release">
+        <h3>Open the switch</h3>
+        <p class="time">2:30 to 3:40</p>
+        <p>Flip it, and let the coffee drain.</p>
+        <p class="state">Switch open</p>
+      </li>
+    </ol>
+    <p class="end">At 3:40, it's ready to drink.</p>
+  </section>
+
+  <section class="screens">
+    <h2>Keep up without holding your phone</h2>
+    <ul role="list">
+      <li>
+        <img class="brewer" src="/screenshots/main-pour.jpg" width="640" height="1391" loading="lazy" alt="The app at 0:57. The brewer is filling: 167 of 320 grams poured, switch closed.">
+        <h3>On the counter</h3>
+        <p>An animated brewer shows the water level, the grams to pour and whether the switch should be open.</p>
+      </li>
+      <li>
+        <img class="activity" src="/screenshots/lock-screen.jpg" width="640" height="1391" loading="lazy" alt="The Lock Screen, 1:56 into a brew. The Live Activity says: steep, stir at 2:00, switch closed. Next, open the switch.">
+        <h3>On your Lock Screen</h3>
+        <p>Alerts for every step, plus a Live Activity, in the Dynamic Island too, that counts down to the next one.</p>
+      </li>
+      <li>
+        <img src="/screenshots/watch.jpg" width="422" height="514" loading="lazy" alt="Apple Watch at 2:47. A ring shows how far the brew has got, above the words: open the switch.">
+        <h3>On your wrist</h3>
+        <p>A full Apple Watch app with its own timer, a distinct tap for every step, and a stronger one at the switch. A complication on your watch face follows the brew.</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="more">
+    <section>
+      <h2>Start however you like</h2>
       <p>Siri, a Control for Control Centre and the Action Button, a Lock Screen widget, or Shortcuts.</p>
     </section>
+    <section>
+      <h2>Private by design</h2>
+      <p>No account, no ads, no tracking. Nothing you do in the app leaves your device, and this website doesn't use cookies or analytics either. <a href="/privacy/">Read the privacy policy</a>.</p>
+    </section>
   </div>
 
-  <h2>Private by design</h2>
-  <p>No account, no ads, no tracking. Nothing you do in the app leaves your device, and this website doesn't use cookies or analytics either. <a href="/privacy/">Read the privacy policy</a>.</p>
+  <div class="get">
+    <a class="badge" href="https://apps.apple.com/app/id6796720383"><img src="/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
+  </div>
 </main>
 <footer class="site">
   <p>Steep &amp; Drip is an independent app. It is not affiliated with, endorsed by or sponsored by Hario Co., Ltd.</p>
-  <p>© 2026 Stephen Reid · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a></p>
+  <nav aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a><a href="/soon/">Coming soon</a></nav>
+  <p>© 2026 Stephen Reid</p>
 </footer>
 </body>
 </html>

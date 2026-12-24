@@ -5,17 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support · Steep &amp; Drip</title>
 <meta name="description" content="Help with Steep & Drip: notifications, Live Activities, Siri, Controls, widgets and the recipe.">
+<link rel="icon" href="/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site">
   <a class="brand" href="/">Steep &amp; <span class="drip">Drip</span></a>
-  <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <nav aria-label="Main"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
 </header>
-<main>
+<main id="main">
   <h1>Support</h1>
-  <p class="lede">Something not working, or a question about the recipe? The answers to the common ones are below. For anything else, email <a href="mailto:developer@stephenreid.ie">developer@stephenreid.ie</a>. It helps to say which device and iOS version you're on, and the app version (Settings › General › iPhone Storage › Steep &amp; Drip shows it).</p>
+  <p class="lede">Something not working, or a question about the recipe? The answers to the common ones are below. For anything else, tap <strong>Send feedback</strong> in the app, or email <a href="mailto:developer@stephenreid.ie">developer@stephenreid.ie</a>. It helps to say which device and iOS version you're on, and the app version (the app's About screen shows it).</p>
+
+  <h2>Feedback and ratings</h2>
+  <details>
+    <summary>How do I send feedback?</summary>
+    <p>Tap <strong>About</strong> at the top right of the app (it hides while a brew runs), then <strong>Send feedback</strong>. It starts an email to me with the app version, your device and its iOS version filled in, so I know what you're using. You can change or delete any of it before you send. If you don't have a mail app set up, the app shows the address to copy instead.</p>
+  </details>
+  <details>
+    <summary>How do I rate the app?</summary>
+    <p>On the same About screen, tap <strong>Rate Steep &amp; Drip</strong>. It opens the App Store's review page. From your second brew, the app may also ask as a brew finishes, never during one, and at most every five months or so.</p>
+  </details>
 
   <h2>Notifications and the Live Activity</h2>
   <details>
@@ -36,7 +49,7 @@
     <p>The Live Activity can count down to the next step, but it can't update itself again while the phone stays locked. If the phone stays locked across several steps, it shows "Due now" for the first one it missed. The step alerts still arrive on time. Unlock the phone, or open the app, to catch up.</p>
   </details>
 
-  <h2>Siri, Control Centre, the Action Button and widgets</h2>
+  <h2>Siri, Control Centre, the Action Button, widgets and the watch</h2>
   <details>
     <summary>How do I start a brew with Siri?</summary>
     <p>Say "Start brewing with Steep &amp; Drip". "Start a brew in Steep &amp; Drip" works too. The same action is in the Shortcuts app as <strong>Start Brew</strong>.</p>
@@ -49,6 +62,11 @@
   <details>
     <summary>How do I add the Lock Screen widget?</summary>
     <p>Touch and hold the Lock Screen, tap <strong>Customise</strong>, choose the Lock Screen, tap the widget area, and add <strong>Start Brew</strong> from Steep &amp; Drip.</p>
+  </details>
+  <details>
+    <summary>How do I add the watch complication?</summary>
+    <p>On your Apple Watch, touch and hold the watch face, tap <strong>Edit</strong>, swipe to the complications, tap a slot and choose <strong>Steep &amp; Drip</strong>. It shows the step and a countdown to the next while a brew runs on your watch, and "Start a brew" otherwise. Tapping it opens the app. It's in the Smart Stack too, and rises to the top during a brew.</p>
+    <p>It follows brews you run on the watch. A brew on your iPhone shows in the watch's Smart Stack as its Live Activity instead.</p>
   </details>
   <details>
     <summary>What happens if I start a brew while one is running?</summary>
@@ -95,7 +113,8 @@
 </main>
 <footer class="site">
   <p>Steep &amp; Drip is an independent app. It is not affiliated with, endorsed by or sponsored by Hario Co., Ltd.</p>
-  <p>© 2026 Stephen Reid · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a></p>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/accessibility/">Accessibility</a></nav>
+  <p>© 2026 Stephen Reid</p>
 </footer>
 </body>
 </html>
