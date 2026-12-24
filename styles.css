@@ -6,7 +6,6 @@
   /* Every colour comes from tokens.css, generated from Design/tokens.json:
      the same values as the app's Theme.swift. */
   --bg: var(--color-bg);
-  --surface: var(--color-bg2);
   --ink: var(--color-cream);
   --muted: var(--color-muted);
   --accent: var(--color-accent-large);
@@ -25,7 +24,8 @@ body {
   overflow-wrap: break-word;
   font: 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
-main, header.site, footer.site { max-width: 44rem; margin: 0 auto; padding: 0 16px; }
+/* One width for every page, so the header stays put between them. */
+main, header.site, footer.site { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
 header.site { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; gap: 0 20px; flex-wrap: wrap; }
 header.site a.brand { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); text-decoration: none; }
 header.site a.brand .drip, h1 .drip { color: var(--accent); }
@@ -36,17 +36,26 @@ a { color: var(--accent-text); }
 /* Off screen until it has the keyboard's focus. */
 .skip { position: absolute; left: 16px; top: -5rem; padding: 10px 14px; background: var(--ink); color: var(--bg); }
 .skip:focus { top: 8px; }
-h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 9vw, 3.8rem); line-height: 1.05; margin: 48px 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.02; margin: 48px 0 20px; text-wrap: balance; }
 h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; margin: 40px 0 8px; }
 h3 { font-size: 1.05rem; margin: 24px 0 4px; }
 p.lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
+main > p, .intro { max-width: 42rem; }
 .badge { display: inline-block; margin: 20px 0 6px; line-height: 0; }
 .badge img { display: block; }
 .note { color: var(--muted); font-size: 0.9rem; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 12px; margin-top: 32px; }
-.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; }
-.card h2 { font-family: inherit; font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; }
-.card p { margin: 0; color: var(--muted); }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 48px 0; }
+.features h2 { font-family: inherit; font-weight: 700; font-size: 1.15rem; margin: 0 0 4px; }
+.features p { margin: 0; color: var(--muted); }
+
+/* A text page's topic, on the home page's three columns: the heading in the
+   first, the text across the other two, so its lines don't get too long. */
+.topic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 40px; margin-top: 64px; }
+.topic h2 { margin: 0; line-height: 1.15; }
+.topic > div { grid-column: 2 / -1; }
+.topic > div > :first-child { margin-top: 0; }
+.topic > div > :last-child { margin-bottom: 0; }
+.topic > div > details:first-child { padding-top: 4px; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 details { border-bottom: 1px solid var(--rule); padding: 12px 0; }
@@ -55,15 +64,14 @@ details > :not(summary) { margin-top: 8px; }
 footer.site { margin-top: 64px; padding-bottom: 40px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 16px; }
 footer.site a { color: var(--muted); }
 
-/* The home page. Wider than the text pages, whose lines would get too long. */
-.home main, .home header.site, .home footer.site { max-width: 62rem; }
+/* The home page. */
 .home main > section, .home .more { margin-top: 88px; }
 .home h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; margin: 0 0 8px; }
 .home h3 { margin: 0; }
 .home section > p { max-width: 42rem; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 32px 64px; align-items: center; margin-top: 32px; }
-.hero h1 { margin: 0 0 20px; font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.02; text-wrap: balance; }
+.hero h1 { margin-top: 0; }
 .hero p { max-width: 38rem; }
 .hero .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 36px; }
 
@@ -95,7 +103,10 @@ footer.site a { color: var(--muted); }
 .get { margin-top: 64px; }
 
 @media (max-width: 54rem) {
-  .hero, .screens ul, .more { grid-template-columns: minmax(0, 1fr); }
+  .hero, .screens ul, .more, .features, .topic { grid-template-columns: minmax(0, 1fr); }
+  .topic { margin-top: 48px; }
+  .topic > div { grid-column: auto; }
+  .features { gap: 28px; margin: 32px 0; }
   .hero .shot { max-width: 17rem; }
   .screens img { max-width: 21rem; }
   .home main > section, .home .more { margin-top: 64px; }
